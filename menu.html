@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Menu · MenuPro</title>
+  <meta name="description" content="Digital menu">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu-page">
+  <header class="m-hero">
+    <div class="m-hero-top">
+      <select id="m-lang" class="input select-sm" aria-label="Language" onchange="DigitalMenu.setLang(this.value)">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select>
+      <button class="icon-btn light" type="button" title="Toggle dark mode" data-theme-icon onclick="Theme.toggle();DigitalMenu.render()"></button>
+    </div>
+    <div class="m-brand">
+      <span class="brand-mark brand-mark-lg">M</span>
+      <h1 id="m-name">Rosewood Kitchen</h1>
+      <p id="m-tagline">Fresh flavours, crafted daily</p>
+    </div>
+  </header>
+
+  <div class="m-bar">
+    <div class="m-bar-inner">
+      <div class="search-box" id="m-search-wrap"><input id="m-search" class="input" type="search" data-i18n-ph="menu.search" placeholder="Search dishes, ingredients..." oninput="DigitalMenu.onSearch(this.value)"></div>
+      <div class="m-filters">
+        <select id="m-tag" class="input select-sm" aria-label="Dietary filter" onchange="DigitalMenu.onTag(this.value)"></select>
+        <label class="check small"><input type="checkbox" id="m-hide-out" onchange="DigitalMenu.onHideOut(this.checked)"> <span data-i18n="menu.hide_out">Hide sold-out dishes</span></label>
+      </div>
+    </div>
+    <nav class="m-cats" id="m-cats" aria-label="Menu categories"></nav>
+  </div>
+
+  <main class="m-main" id="m-main"></main>
+
+  <button class="cart-fab hidden" id="cart-fab" type="button" onclick="DigitalMenu.openCart()"></button>
+  <footer class="m-foot"><p id="m-foot-name"></p><p class="muted">Please inform your server of any allergies. Prices include taxes.</p>
+    <p class="muted"><a href="index.html">Staff login</a> · Powered by MenuPro (demo)</p></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{ "name": "menupro-tests", "private": true, "version": "1.0.0", "description": "Optional automated browser tests for MenuPro", "scripts": { "test": "node e2e.js .. ./output" }, "dependencies": { "puppeteer-core": "^24.0.0" } }

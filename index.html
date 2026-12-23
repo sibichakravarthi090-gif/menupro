@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MenuPro · Restaurant Menu Management</title>
+  <meta name="description" content="MenuPro - a restaurant menu management dashboard (frontend demo).">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN / REGISTER ===================== -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-hero">
+      <div class="brand brand-lg"><span class="brand-mark">M</span><span>MenuPro</span></div>
+      <h1>Run your restaurant menu with confidence.</h1>
+      <p>Manage dishes, prices, offers and ingredient stock – and publish a beautiful digital menu your guests can scan.</p>
+      <ul class="hero-points">
+        <li>🍽️ Dishes, categories &amp; dietary tags</li><li>💸 Offers with start and end dates</li>
+        <li>📦 Inventory alerts that update the menu</li><li>📈 Analytics, reports &amp; version history</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab active" type="button" onclick="Auth.switchTab('login')">Sign in</button>
+        <button id="tab-register" class="tab" type="button" onclick="Auth.switchTab('register')">Register</button>
+        <button class="icon-btn" type="button" title="Toggle dark mode" data-theme-icon onclick="Theme.toggle()"></button>
+      </div>
+
+      <form id="login-form" onsubmit="Auth.login(event)" novalidate>
+        <div class="field"><label for="login-username">Username</label>
+          <input id="login-username" class="input" autocomplete="username" autocapitalize="none" placeholder="e.g. admin"></div>
+        <div class="field"><label for="login-password">Password</label>
+          <input id="login-password" type="password" class="input" autocomplete="current-password" placeholder="Your password"></div>
+        <p class="err" id="login-msg" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <div class="demo-box">
+          <b>Demo accounts</b> <small>(click to fill)</small>
+          <div class="demo-row">
+            <button type="button" class="demo-btn" onclick="Auth.fillDemo('admin','Admin@123')"><b>Admin</b><small>admin / Admin@123</small></button>
+            <button type="button" class="demo-btn" onclick="Auth.fillDemo('manager','Manager@123')"><b>Manager</b><small>manager / Manager@123</small></button>
+            <button type="button" class="demo-btn" onclick="Auth.fillDemo('staff','Staff@123')"><b>Staff</b><small>staff / Staff@123</small></button>
+          </div>
+        </div>
+      </form>
+
+      <form id="register-form" class="hidden" onsubmit="Auth.register(event)" novalidate>
+        <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="name" class="input" autocomplete="name"><small class="err" data-err="name"></small></div>
+        <div class="field"><label for="reg-username">Username</label><input id="reg-username" name="username" class="input" autocomplete="username" autocapitalize="none"><small class="err" data-err="username"></small></div>
+        <div class="field"><label for="reg-password">Password</label><input id="reg-password" name="password" type="password" class="input" autocomplete="new-password"><small class="hint">At least 8 characters, with a letter and a number.</small><small class="err" data-err="password"></small></div>
+        <div class="field"><label for="reg-confirm">Confirm password</label><input id="reg-confirm" name="confirm" type="password" class="input" autocomplete="new-password"><small class="err" data-err="confirm"></small></div>
+        <div class="field"><label for="reg-role">Role</label>
+          <select id="reg-role" name="role" class="input"><option value="staff">Staff</option><option value="manager">Manager</option></select>
+          <small class="hint">Admin accounts can only be created by an existing Admin.</small><small class="err" data-err="role"></small></div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-warning">⚠️ <b>Demo only.</b> This login runs entirely in your browser and is <b>not secure</b>. Never enter a real password.</p>
+      <a class="auth-menu-link" href="menu.html">View the customer digital menu →</a>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <div id="app" class="app hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="App.toggleSidebar(false)"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="brand-mark">M</span><span>MenuPro</span></div>
+      <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-foot">
+        <div class="user-chip" id="user-chip"></div>
+        <button class="btn btn-sidebar" type="button" onclick="Auth.logout()"><span id="logout-ico"></span><span data-i18n="common.logout"></span></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" onclick="App.toggleSidebar()">☰</button>
+        <h1 id="page-title" class="page-title">Dashboard</h1>
+        <div class="top-actions">
+          <select id="lang-select" class="input select-sm lang-select" aria-label="Language" onchange="App.setLang(this.value)">
+            <option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select>
+          <button class="icon-btn" type="button" title="QR code for digital menu" onclick="App.openQr()" id="qr-btn"></button>
+          <button class="icon-btn" type="button" title="Toggle dark mode" id="theme-btn" data-theme-icon onclick="App.toggleTheme()"></button>
+          <div class="notif-wrap" id="notif-wrap">
+            <button class="icon-btn" type="button" title="Notifications" id="notif-btn" onclick="App.toggleNotifs()"></button>
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+            <div class="notif-panel hidden" id="notif-panel">
+              <div class="notif-head"><b>Notifications</b><button class="link-btn" type="button" onclick="App.markNotifsRead()">Mark all read</button></div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main-scroll" class="content"><div id="page-content"></div></main>
+    </div>
+  </div>
+
+  <!-- Libraries are stored locally in js/vendor so the app works offline -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <!-- MenuPro modules (order matters) -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/versions.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/tags.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/menuItems.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Fill the static icons in the page shell
+    document.getElementById('logout-ico').innerHTML = icon('logout');
+    document.getElementById('qr-btn').innerHTML = icon('qr');
+    document.getElementById('notif-btn').innerHTML = icon('bell');
+  </script>
+</body>
+</html>
